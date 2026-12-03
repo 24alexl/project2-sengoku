@@ -1,7 +1,5 @@
 # Document Hashing and Transactions (Jackie)
 
-Paste into the README under Architecture / Transactions.
-
 ## Files
 - `src/documents.py`: SHA-256 hashing for any file type
 - `src/transactions.py`: `Officer`, `OfficerRegistry`, `Transaction`, `read_document`, `approve_document`
