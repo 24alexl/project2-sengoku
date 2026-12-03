@@ -43,8 +43,8 @@ def attack_modified_file(chain):
         f.seek(0)
         f.write(data)
         f.truncate()
-    print(f"   original hash  {hash_file(sample('buster_call.pdf')).hex()[:32]}...")
-    print(f"   modified hash  {hash_file(tmp).hex()[:32]}...")
+    print(f"   original hash  {hash_file(sample('buster_call.pdf'))[:32]}...")
+    print(f"   modified hash  {hash_file(tmp)[:32]}...")
     ok, _ = chain.verify_document(tmp)
     print(f"   Modified PDF approved on ledger? {'YES' if ok else 'NO  -> CAUGHT: no approval matches this file'}")
 
@@ -54,7 +54,7 @@ def forge_tx(officers, path):
     sengoku, vergo = officers["SENGOKU"], officers["VERGO"]
     tx = Transaction(hash_file(path), "SENGOKU", sengoku.public_key, "APPROVED",
                      filename=os.path.basename(path))
-    tx.signature = vergo.sign(tx.payload_hash())
+    tx.signature = vergo.sign(tx.message_int())
     return tx
 
 
@@ -105,7 +105,7 @@ def attack_reused_k(chain, officers):
     for name in ("bounty_notice.txt", "marine_emblem.png"):
         tx = Transaction(hash_file(sample(name)), "SENGOKU", sengoku.public_key,
                          "APPROVED", filename=name)
-        tx.signature = _unsafe_sign_with_fixed_k(tx.payload_hash(), sengoku.p,
+        tx.signature = _unsafe_sign_with_fixed_k(tx.message_int(), sengoku.p,
                                                  sengoku.g, sengoku._x, k)
         chain.add_transaction(tx)               # each signature is valid on its own
     chain.mine_block()
