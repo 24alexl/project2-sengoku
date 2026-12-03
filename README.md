@@ -1,7 +1,6 @@
-# The Sengoku Protocol (Project 2)
-## Cryptography Fundamentals
+# The Sengoku Protocol (`project2-sengoku`)
 
-**Marine Headquarters Digital Document & Approval Ledger** — a tamper-proof document read/approval system backed by ElGamal digital signatures and a custom Proof-of-Work blockchain in Python 3.
+**Marine Headquarters Digital Document & Approval Ledger** — a tamper-proof document read and approval system built in Python 3 using ElGamal digital signatures and a custom Proof-of-Work blockchain.
 
 **Team 1:** Alex, Jackie, Salah, and Nate
 
@@ -11,49 +10,50 @@
 
 ```text
 project2-sengoku/
-├── README.md                  # Project overview, setup, and technical documentation
-├── main.py                    # Main CLI entry point (`python main.py`)
-├── src/                       # Core application modules
-│   ├── __init__.py
-│   ├── elgamal.py             # [Alex] Safe primes, key generation, sign, and verify
-│   ├── documents.py           # [Jackie] File-agnostic SHA-256 hashing
-│   ├── transactions.py        # [Jackie] Transaction model (READ/APPROVED) & officer registry
-│   ├── blockchain.py          # [Salah] Block, PoW mining, chain & signature validation
-│   └── visualize.py           # [Nate] CLI ledger visualization
-├── demos/                     # Standalone demos & benchmarks
-│   ├── __init__.py
-│   ├── demo_k_reuse.py        # [Alex] ElGamal nonce (k) reuse private-key recovery demo
-│   ├── demo_tamper.py         # [Salah] File & signature tamper-detection demos
-│   └── benchmark.py           # [Alex - Grad] SHA-256 & ElGamal vs. RSA/Rabin/ECDSA benchmarks
-├── tests/                     # Automated unit tests
-│   └── test_elgamal.py        # [Alex] Unit tests for ElGamal, k-reuse & benchmarks
-├── sample_docs/               # Sample test files (.pdf, .txt, .png, .docx)
-└── docs/                      # Technical documentation & team meeting minutes
-    ├── ELGAMAL_EXPLAINED.md   # [Alex] ElGamal technical documentation
-    └── MEETING_MINUTES.md     # [Nate] Team meeting minutes
+├── main.py                  # Main CLI entry point
+├── src/                     # Core modules
+│   ├── elgamal.py           # [Alex] Safe primes, keygen, sign, verify
+│   ├── documents.py         # [Jackie] File-agnostic SHA-256 hashing
+│   ├── transactions.py      # [Jackie] Officer registry & READ/APPROVED transactions
+│   ├── blockchain.py        # [Salah] Blocks, PoW mining, chain validation
+│   └── visualize.py         # [Nate] CLI ledger visualization
+├── demos/                   # Security demos & graduate benchmarks
+│   ├── demo_k_reuse.py      # [Alex] Nonce (k) reuse key-recovery attack
+│   ├── demo_tamper.py       # [Salah] Six tamper-detection attacks
+│   └── benchmark.py         # [Alex] SHA-256 & ElGamal vs. RSA/Rabin/ECDSA
+├── tests/                   # Automated unit tests (`test_elgamal.py`)
+├── sample_docs/             # Sample .txt, .pdf, .png, and .docx test files
+└── docs/                    # Technical write-ups & team meeting minutes
 ```
 
 ---
 
-## Quick Start
+## How to Run & Demo
 
-Requires **Python 3.10+** (standard library only for core modules).
+Requires **Python 3.10+** (standard library only). Run all commands from the repository root (`project2-sengoku/`):
 
 ```bash
-# Run main application (once integrated)
+# 1. Build, visualize, and validate the approval ledger
 python main.py
+python main.py --bits 1024 --difficulty 5
 
-# Run ElGamal unit tests
-python -m unittest discover -s tests -v
+# 2. Run the six live tamper-detection attacks
+python -m demos.demo_tamper
 
-# Run standalone demos & benchmarks
+# 3. Run the ElGamal nonce (k) reuse private-key recovery demo
 python -m demos.demo_k_reuse
+
+# 4. Run the graduate timing & algorithm comparison benchmark
 python -m demos.benchmark
+
+# 5. Run automated unit tests
+python -m unittest discover -s tests -v
 ```
 
 ---
 
-## Team Workflow
-- Each teammate works on their assigned modules to avoid merge conflicts.
-- Place core modules in `src/` and import cleanly from the repo root (e.g., `from src import elgamal`).
-- Final technical write-ups and meeting minutes will be consolidated here and in `docs/` by Nate.
+## Documentation
+- [`docs/ELGAMAL_EXPLAINED.md`](docs/ELGAMAL_EXPLAINED.md) — ElGamal math, proof, and security specification
+- [`docs/ALEX_README_SECTION.md`](docs/ALEX_README_SECTION.md) — ElGamal & graduate benchmark report
+- [`docs/SALAH_README_SECTION.md`](docs/SALAH_README_SECTION.md) — Blockchain & tamper-detection report
+- [`docs/MEETING_MINUTES.md`](docs/MEETING_MINUTES.md) — Team meeting minutes & technical decisions
