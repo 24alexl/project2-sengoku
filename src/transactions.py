@@ -60,6 +60,11 @@ class Officer:
         self.p, self.g, self.x, self.y = p, g, x, y
 
     @property
+    def _x(self):
+        """Alias for the private key, kept for demos that read officer._x (k-reuse demo)."""
+        return self.x
+
+    @property
     def public_key(self):
         """Public data only: this is what goes on the ledger and into the registry."""
         return {"p": self.p, "g": self.g, "y": self.y}
@@ -123,6 +128,10 @@ class Transaction:
             self.action,
             str(int(self.timestamp)),
         ]).encode("utf-8")
+
+    def payload_bytes(self) -> bytes:
+        """Alias of signing_payload(), kept so older notes and demos still work."""
+        return self.signing_payload()
 
     def message_int(self) -> int:
         """The integer ElGamal actually signs/verifies (256-bit, below any 512-bit+ p)."""
