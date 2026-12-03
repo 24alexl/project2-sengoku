@@ -21,7 +21,7 @@ project2-sengoku/
 │   ├── demo_k_reuse.py      # [Alex] Nonce (k) reuse key-recovery attack
 │   ├── demo_tamper.py       # [Salah] Six tamper-detection attacks
 │   └── benchmark.py         # [Alex] SHA-256 & ElGamal vs. RSA/Rabin/ECDSA
-├── tests/                   # Automated unit tests (`test_elgamal.py`)
+├── tests/                   # Automated unit tests (`test_elgamal.py`, `test_transactions.py`)
 ├── sample_docs/             # Sample .txt, .pdf, .png, and .docx test files
 └── docs/                    # Technical write-ups & team meeting minutes
 ```
