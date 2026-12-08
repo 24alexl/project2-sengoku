@@ -11,12 +11,14 @@
 ```text
 project2-sengoku/
 ├── main.py                  # Main CLI entry point
+├── demo.ipynb               # Step-by-step interactive demo notebook
+├── slides.html              # Presentation slide deck (open in any browser)
 ├── src/                     # Core modules
 │   ├── elgamal.py           # [Alex] Safe primes, keygen, sign, verify
 │   ├── documents.py         # [Jackie] File-agnostic SHA-256 hashing
 │   ├── transactions.py      # [Jackie] Officer registry & READ/APPROVED transactions
 │   ├── blockchain.py        # [Salah] Blocks, PoW mining, chain validation
-│   └── visualize.py         # [Nate] CLI ledger visualization
+│   └── visualize.py         # CLI ledger visualization & audit summary
 ├── demos/                   # Security demos & graduate benchmarks
 │   ├── demo_k_reuse.py      # [Alex] Nonce (k) reuse key-recovery attack
 │   ├── demo_tamper.py       # [Salah] Six tamper-detection attacks
@@ -30,7 +32,7 @@ project2-sengoku/
 
 ## How to Run & Demo
 
-Requires **Python 3.10+** (standard library only). Run all commands from the repository root (`project2-sengoku/`):
+Requires **Python 3.10+** (standard library only). Run all commands from the repository root (`project2-sengoku/`), or step through the full demo interactively in [`demo.ipynb`](demo.ipynb) alongside [`slides.html`](slides.html):
 
 ```bash
 # 1. Build, visualize, and validate the approval ledger
