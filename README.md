@@ -55,5 +55,6 @@ python -m unittest discover -s tests -v
 ## Documentation
 - [`docs/ELGAMAL_EXPLAINED.md`](docs/ELGAMAL_EXPLAINED.md) — ElGamal math, proof, and security specification
 - [`docs/ALEX_README_SECTION.md`](docs/ALEX_README_SECTION.md) — ElGamal & graduate benchmark report
+- [`docs/JACKIE_README_SECTION.md`](docs/JACKIE_README_SECTION.md) — Document hashing & transactions report
 - [`docs/SALAH_README_SECTION.md`](docs/SALAH_README_SECTION.md) — Blockchain & tamper-detection report
 - [`docs/MEETING_MINUTES.md`](docs/MEETING_MINUTES.md) — Team meeting minutes & technical decisions
