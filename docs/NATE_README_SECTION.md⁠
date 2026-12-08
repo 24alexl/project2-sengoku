@@ -1,0 +1,13 @@
+# Visualization and Documentation — Nate
+
+My part of the project is the terminal ledger display and project documentation. The display takes the blockchain and the validation results from Salah's module and presents them in a way that is easier to follow during the demonstration. It shows the blocks in order, the current and previous hashes, the mining nonce, and each officer's READ or APPROVED action with its own timestamp. It also shows the document hash and a shortened version of the signature and public key. The private key is not displayed.
+
+The `print_chain(chain, errors=None)` function accepts the existing validator's list of `(chain_position, message)` pairs. If no errors argument is supplied, it calls the validator itself. Error positions refer to the location in the chain, rather than the stored block number, which matters if an attacker deletes or changes a block. The function flags bad blocks and broken links, and prints the reason a block failed. The display does not make cryptographic decisions itself; it reports the results of the validation module.
+
+The `print_audit_summary(chain)` function organizes recorded actions by the full document hash so two files with the same filename but different contents are not combined. The summary includes the officer, action, block number and UTC action time. It warns the viewer if the ledger fails validation.
+
+I also organized the README so another person can understand what each module does, run the project, test it and follow the demo. The documentation distinguishes the classroom settings from production security requirements and explains why the local blockchain is tamper-evident rather than impossible to rewrite.
+
+## Usage
+
+Run `python main.py` from the repository root. It automatically imports `print_chain` and passes the validation errors into the display. Run `python -m demos.demo_tamper` to see the tampered ledger. See the root README for the separate audit-summary command.
