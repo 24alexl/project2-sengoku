@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sengoku Protocol — Team 1 Presentation</title>
+  <style>
+    :root {
+      --bg: #0b132b;
+      --card: #1c2541;
+      --accent: #f4c430;
+      --cyan: #5bc0be;
+      --green: #4ade80;
+      --red: #f87171;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 64px 88px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .slide.active { display: flex; }
+
+    .tag {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: 68px;
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 48px;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 30px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      font-size: 29px;
+      line-height: 1.35;
+    }
+
+    li {
+      padding-left: 28px;
+      position: relative;
+    }
+
+    li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 2px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 27px;
+      color: var(--accent);
+    }
+
+    .card p {
+      font-size: 22px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .formula-box {
+      background: #111b36;
+      border-left: 6px solid var(--cyan);
+      border-radius: 12px;
+      padding: 22px 30px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 27px;
+      color: var(--cyan);
+      line-height: 1.5;
+    }
+
+    .pipe {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 2px solid rgba(244, 196, 48, 0.35);
+      border-radius: 12px;
+      padding: 14px 22px;
+      color: var(--text);
+    }
+
+    .arrow { color: var(--accent); font-size: 28px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 26px;
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 18px 24px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    th {
+      background: #141e38;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hi-green { color: var(--green); font-weight: 700; }
+    .hi-cyan  { color: var(--cyan); font-weight: 700; }
+    .hi-red   { color: var(--red); font-weight: 700; }
+    .hi-gold  { color: var(--accent); font-weight: 700; }
+
+    .footer {
+      position: fixed;
+      bottom: 24px;
+      left: 88px;
+      right: 88px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 18px;
+      color: rgba(203, 213, 225, 0.55);
+    }
+
+    @media print {
+      body { overflow: visible; height: auto; }
+      .slide { position: static; display: flex !important; page-break-after: always; min-height: 100vh; }
+      .footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide active">
+      <div class="tag">Project #2 • Cryptography</div>
+      <h1>The Sengoku Protocol</h1>
+      <p class="subtitle">
+        Tamper-Proof Digital Document &amp; Approval Ledger<br />
+        Powered by <span class="hi-gold">ElGamal Signatures</span> &amp; a <span class="hi-cyan">Custom PoW Blockchain</span>
+      </p>
+      <p class="subtitle" style="margin-top: 20px; font-size: 26px;">
+        <strong>Team 1:</strong> Alex, Jackie, Salah, and Nate
+      </p>
+    </section>
+
+    <!-- SLIDE 2: SYSTEM PIPELINE (SALAH) -->
+    <section class="slide">
+      <div class="tag">01 • System Pipeline (Salah)</div>
+      <h2>How the Four Modules Connect</h2>
+      <div class="grid-4">
+        <div class="card">
+          <h3>1. Ingestion</h3>
+          <p>Hash any file with SHA-256 &amp; build a <span class="hi-cyan">READ</span> / <span class="hi-green">APPROVED</span> receipt.</p>
+        </div>
+        <div class="card">
+          <h3>2. ElGamal</h3>
+          <p>Generate officer keys, sign receipts, and verify authenticity.</p>
+        </div>
+        <div class="card">
+          <h3>3. Blockchain</h3>
+          <p>Mine PoW blocks &amp; validate both hashes and signatures.</p>
+        </div>
+        <div class="card">
+          <h3>4. Visualizer</h3>
+          <p>Render the ledger tree &amp; highlight any tampered blocks.</p>
+        </div>
+      </div>
+      <p class="subtitle" style="font-size: 25px;">
+        <strong>Result:</strong> Non-repudiation (ElGamal) + Immutability (PoW Blockchain) + Full Auditability.
+      </p>
+    </section>
+
+    <!-- SLIDE 3: ELGAMAL (ALEX) -->
+    <section class="slide">
+      <div class="tag">02 • ElGamal Signatures (Alex)</div>
+      <h2>Keys, Signing &amp; Security Defenses</h2>
+      <div class="formula-box">
+        Keygen:  Safe prime p = 2q + 1,  generator g,  y = g^x mod p<br />
+        Sign:    Fresh CSPRNG k (gcd(k, p-1) = 1)  →  r = g^k mod p,  s = (H - x·r)·k⁻¹ mod (p-1)<br />
+        Verify:  1 ≤ r &lt; p,  1 ≤ s &lt; p-1,  and  g^H ≡ y^r · r^s (mod p)
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Safe Primes</h3>
+          <p><code>p = 2q + 1</code> blocks Pohlig-Hellman; shared <code>(p, g)</code> onboards officers in ~1 ms.</p>
+        </div>
+        <div class="card">
+          <h3>Range Checks</h3>
+          <p><code>1 ≤ r &lt; p</code> stops Bleichenbacher existential forgeries.</p>
+        </div>
+        <div class="card">
+          <h3>Fresh Nonce k</h3>
+          <p>Reusing <code>k</code> leaks private key <strong>x</strong> — proven in <code>demo_k_reuse.py</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: FILE INGESTION (JACKIE) -->
+    <section class="slide">
+      <div class="tag">03 • Document Ingestion (Jackie)</div>
+      <h2>File-Agnostic Hashing &amp; Transactions</h2>
+      <div class="formula-box">
+        payload = doc_hash | officer_id | action | timestamp
+      </div>
+      <ul>
+        <li><strong>Any File Type:</strong> Binary chunked SHA-256 works on <code>.txt</code>, <code>.pdf</code>, <code>.png</code>, and <code>.docx</code> — 1-byte edit changes the hash.</li>
+        <li><strong>Action Locked In:</strong> Signing <code>READ</code> vs. <code>APPROVED</code> prevents replaying a read as an approval.</li>
+        <li><strong>Officer Registry:</strong> Verifies every signer's public key against the trusted HQ roster.</li>
+      </ul>
+    </section>
+
+    <!-- SLIDE 5: POW & VALIDATION (SALAH) -->
+    <section class="slide">
+      <div class="tag">04 • Proof-of-Work &amp; Validation (Salah)</div>
+      <h2>Two-Layer Chain Integrity</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Layer 1: Blockchain &amp; PoW</h3>
+          <p>Mines nonce for leading hex zeros; verifies block hashes, <code>previous_hash</code> links, indexes, and timestamps.</p>
+        </div>
+        <div class="card">
+          <h3>Layer 2: ElGamal Signatures</h3>
+          <p>Re-verifies every signature, checks the officer registry, and flags any reused <code>(officer, r)</code> across blocks.</p>
+        </div>
+      </div>
+      <p class="subtitle" style="font-size: 25px;">
+        <span class="hi-red">Catches 6 Attacks:</span> Modified file, forged submission, inject + re-mine chain, <code>READ→APPROVED</code> edit, deleted block, and reused <code>k</code>.
+      </p>
+    </section>
+
+    <!-- SLIDE 6: VISUALIZER -->
+    <section class="slide">
+      <div class="tag">05 • Ledger Visualization (src/visualize.py)</div>
+      <h2>Visual Audit Trail &amp; Tamper Alerts</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Color-Coded Blocks</h3>
+          <p>Clean Unicode block cards with <span class="hi-gold">[GENESIS]</span>, <span class="hi-green">[✓ VALID]</span>, and <span class="hi-red">[✗ TAMPERED]</span> badges.</p>
+        </div>
+        <div class="card">
+          <h3>Inline Diagnostics</h3>
+          <p>Prints exact validation errors inside the affected block and flags <span class="hi-red">✗ BROKEN HASH LINK</span> arrows.</p>
+        </div>
+        <div class="card">
+          <h3>Audit Summary</h3>
+          <p>Shows a compact per-document timeline of who <code>READ</code> and <code>APPROVED</code> each file.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: LIVE DEMO -->
+    <section class="slide">
+      <div class="tag">06 • Live Demo (demo.ipynb)</div>
+      <h1>End-to-End Pipeline</h1>
+      <div class="pipe">
+        <span class="pill">Generate Keys</span>
+        <span class="arrow">→</span>
+        <span class="pill">Hash &amp; Sign 4 Files</span>
+        <span class="arrow">→</span>
+        <span class="pill">Mine &amp; Visualize Ledger</span>
+        <span class="arrow">→</span>
+        <span class="pill">Catch 6 Attacks + k-Reuse</span>
+      </div>
+      <p class="subtitle" style="font-size: 26px; margin-top: 10px;">
+        Stepping live through <code>demo.ipynb</code> • <span class="hi-green">28/28 unit tests passing</span>
+      </p>
+    </section>
+
+    <!-- SLIDE 8: GRADUATE BENCHMARKS (ALEX) -->
+    <section class="slide">
+      <div class="tag">07 • Graduate Benchmarks (Alex)</div>
+      <h2>Hash Time &amp; Faster Alternatives (1024-bit)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Scheme (Pure Python)</th>
+            <th>Keygen</th>
+            <th>Sign</th>
+            <th>Verify</th>
+            <th>Verify Speedup</th>
+            <th>Sig Size</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ElGamal (1024-bit safe prime)</td>
+            <td>30,870 ms</td>
+            <td>3.43 ms</td>
+            <td>6.94 ms</td>
+            <td>1.0×</td>
+            <td>256 B</td>
+          </tr>
+          <tr>
+            <td>RSA (1024-bit, CRT, e=65537)</td>
+            <td>74.7 ms</td>
+            <td>1.05 ms</td>
+            <td class="hi-green">0.043 ms</td>
+            <td class="hi-green">162.6×</td>
+            <td>128 B</td>
+          </tr>
+          <tr>
+            <td>Rabin (1024-bit Blum)</td>
+            <td>90.0 ms</td>
+            <td>2.52 ms</td>
+            <td class="hi-green">0.007 ms</td>
+            <td class="hi-green">1,023×</td>
+            <td>132 B</td>
+          </tr>
+          <tr>
+            <td>ECDSA (NIST P-256)</td>
+            <td class="hi-cyan">1.96 ms</td>
+            <td>1.93 ms</td>
+            <td>3.66 ms</td>
+            <td class="hi-cyan">1.9× (~3072b sec)</td>
+            <td class="hi-cyan">64 B</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="subtitle" style="font-size: 24px;">
+        <strong>SHA-256 Hashing:</strong> 1 MB in <span class="hi-green">1.68 ms</span> (~596 MB/s) — never the bottleneck. &nbsp;•&nbsp; <strong>Questions?</strong>
+      </p>
+    </section>
+
+  </div>
+
+  <div class="footer">
+    <span>The Sengoku Protocol • Team 1</span>
+    <span id="counter">1 / 8  (← / → to navigate • F11 fullscreen)</span>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("counter");
+    let current = 0;
+
+    function show(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      counter.textContent = `${current + 1} / ${slides.length}  (← / → to navigate • F11 fullscreen)`;
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") show(current + 1);
+      if (e.key === "ArrowLeft" || e.key === "PageUp") show(current - 1);
+      if (e.key === "Home") show(0);
+      if (e.key === "End") show(slides.length - 1);
+    });
+
+    document.addEventListener("click", () => show(current + 1));
+  </script>
+</body>
+</html>
